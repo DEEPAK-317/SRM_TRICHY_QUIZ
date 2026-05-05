@@ -1,0 +1,24 @@
+DROP TABLE IF EXISTS results;
+DROP TABLE IF EXISTS students;
+
+CREATE TABLE students (
+  reg VARCHAR(255) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  cls VARCHAR(255),
+  dob DATE,
+  email VARCHAR(255),
+  pw VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE results (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  reg VARCHAR(255) NOT NULL REFERENCES students(reg),
+  class VARCHAR(255),
+  correct INTEGER,
+  percentage NUMERIC(5, 2),
+  grade VARCHAR(10),
+  answers JSONB,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
